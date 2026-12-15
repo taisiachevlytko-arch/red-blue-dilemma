@@ -5,77 +5,165 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Дилема: Красная или Синяя кнопка</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #111827;
-      color: #f9fafb;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #ffffff 0%, #e2e8f0 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      margin: 0;
+      padding: 32px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 20px;
-      box-sizing: border-box;
     }
-    h1 { text-align: center; font-size: 1.6rem; margin-bottom: 8px; }
-    p.subtitle { color: #9ca3af; text-align: center; margin-top: 0; margin-bottom: 28px; }
+
+    .dilemma-text {
+      max-width: 760px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 20px;
+      padding: 24px 28px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      font-size: 1.08rem;
+      line-height: 1.55;
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .dilemma-text p { margin: 0 0 12px; }
+    .dilemma-text p:last-child { margin-bottom: 0; }
+    .red-text { color: #b91c1c; font-weight: 700; }
+    .blue-text { color: #1d4ed8; font-weight: 700; }
+
     .buttons {
       display: flex;
-      gap: 20px;
-      width: 100%;
-      max-width: 600px;
+      gap: 56px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 44px;
+      flex-wrap: wrap;
     }
+
+    /* Круглые 3D-кнопки без текста */
     button.choice {
-      flex: 1;
-      padding: 40px 20px;
-      font-size: 1.4rem;
-      font-weight: bold;
-      color: white;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
       border: none;
-      border-radius: 16px;
       cursor: pointer;
-      transition: transform 0.1s, opacity 0.2s;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      position: relative;
+      outline: none;
+      transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  filter 0.2s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    button.choice:active { transform: scale(0.97); }
-    .red { background: linear-gradient(135deg, #ef4444, #b91c1c); }
-    .blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+
+    button.choice.red {
+      background: radial-gradient(circle at 35% 30%, #ff7b7b 0%, #ef4444 52%, #991b1b 100%);
+      box-shadow:
+        0 18px 0 #7f1d1d,
+        0 28px 40px rgba(239, 68, 68, 0.35),
+        inset 0 8px 14px rgba(255, 255, 255, 0.55),
+        inset 0 -8px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    button.choice.blue {
+      background: radial-gradient(circle at 35% 30%, #7cc0ff 0%, #3b82f6 52%, #1e3a8a 100%);
+      box-shadow:
+        0 18px 0 #1e3a8a,
+        0 28px 40px rgba(59, 130, 246, 0.35),
+        inset 0 8px 14px rgba(255, 255, 255, 0.55),
+        inset 0 -8px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    button.choice:hover:not(:disabled) {
+      transform: translateY(-3px);
+      filter: brightness(1.03);
+    }
+
+    /* 3D-нажатие */
+    button.choice:active:not(:disabled),
+    button.choice.pressed {
+      transform: translateY(15px) scale(0.97);
+      box-shadow:
+        0 3px 0 #7f1d1d,
+        0 8px 14px rgba(0, 0, 0, 0.28),
+        inset 0 5px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    button.choice.blue:active:not(:disabled),
+    button.choice.blue.pressed {
+      box-shadow:
+        0 3px 0 #1e3a8a,
+        0 8px 14px rgba(0, 0, 0, 0.28),
+        inset 0 5px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    button.choice:disabled {
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
     .stats {
-      margin-top: 32px;
       width: 100%;
-      max-width: 600px;
-      background: #1f2937;
-      border-radius: 16px;
-      padding: 20px;
-      box-sizing: border-box;
+      max-width: 620px;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 20px;
+      padding: 22px 26px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+      border: 1px solid rgba(15, 23, 42, 0.06);
     }
+
     .bar-row {
       display: flex;
       justify-content: space-between;
       margin-bottom: 8px;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.98rem;
     }
+
     .bar-bg {
-      height: 16px;
-      background: #374151;
-      border-radius: 8px;
+      height: 18px;
+      background: #e2e8f0;
+      border-radius: 999px;
       overflow: hidden;
       display: flex;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .bar-red { background: #ef4444; transition: width 0.4s; }
-    .bar-blue { background: #3b82f6; transition: width 0.4s; }
-    .total { text-align: center; color: #9ca3af; font-size: 0.95rem; }
+
+    .bar-red { background: linear-gradient(90deg, #f87171, #dc2626); transition: width 0.35s ease; }
+    .bar-blue { background: linear-gradient(90deg, #60a5fa, #2563eb); transition: width 0.35s ease; }
+
+    .total {
+      text-align: center;
+      color: #475569;
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .voted-note {
+      margin-top: 14px;
+      text-align: center;
+      color: #475569;
+      font-size: 0.95rem;
+      min-height: 22px;
+    }
   </style>
 </head>
 <body>
-  <h1>Дилема: нажми на одну кнопку</h1>
-  <p class="subtitle">Красная или Синяя — что выберешь ты?</p>
+
+  <div class="dilemma-text">
+    <p><span class="red-text">Красная кнопка</span> гарантирует выживание тому, кто её нажал, независимо от выбора других.</p>
+    <p><span class="blue-text">Синяя кнопка</span> спасает всех, только если её выберут не меньше 50 % людей — иначе выбравшие её погибнут.</p>
+  </div>
 
   <div class="buttons">
-    <button class="choice red" onclick="vote('red')">КРАСНАЯ</button>
-    <button class="choice blue" onclick="vote('blue')">СИНЯЯ</button>
+    <button id="btn-red" class="choice red" aria-label="Красная кнопка" onclick="vote('red', this)"></button>
+    <button id="btn-blue" class="choice blue" aria-label="Синяя кнопка" onclick="vote('blue', this)"></button>
   </div>
 
   <div class="stats">
@@ -94,48 +182,81 @@
     </div>
 
     <div class="total">Всего голосов: <span id="total-cnt">0</span></div>
+    <div id="voted-note" class="voted-note"></div>
   </div>
 
   <script>
-    async function loadStats() {
-      try {
-        const res = await fetch('/api/stats');
-        const data = await res.json();
-        render(data);
-      } catch (e) {
-        console.error(e);
-      }
-    }
+    const VOTE_KEY = 'dilemma_voted_color';
+    const btnRed = document.getElementById('btn-red');
+    const btnBlue = document.getElementById('btn-blue');
+    const votedNote = document.getElementById('voted-note');
 
-    async function vote(color) {
-      try {
-        const res = await fetch('/api/vote', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ color })
-        });
-        const data = await res.json();
-        render(data);
-      } catch (e) {
-        console.error(e);
-      }
+    function lockButtons(color) {
+      btnRed.disabled = true;
+      btnBlue.disabled = true;
+      votedNote.textContent = color
+        ? 'Вы уже сделали свой выбор. Голосовать можно только один раз.'
+        : 'Вы уже проголосовали.';
     }
 
     function render(data) {
-      const total = data.red + data.blue;
-      const redPct = total ? Math.round((data.red / total) * 100) : 0;
+      const red = Number(data.red) || 0;
+      const blue = Number(data.blue) || 0;
+      const total = red + blue;
+      const redPct = total ? Math.round((red / total) * 100) : 0;
       const bluePct = total ? 100 - redPct : 0;
 
       document.getElementById('red-pct').textContent = redPct + '%';
       document.getElementById('blue-pct').textContent = bluePct + '%';
-      document.getElementById('red-cnt').textContent = data.red;
-      document.getElementById('blue-cnt').textContent = data.blue;
+      document.getElementById('red-cnt').textContent = red;
+      document.getElementById('blue-cnt').textContent = blue;
       document.getElementById('total-cnt').textContent = total;
 
       document.getElementById('bar-red').style.width = redPct + '%';
       document.getElementById('bar-blue').style.width = bluePct + '%';
     }
 
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/stats', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        render(data);
+      } catch (e) {
+        console.error('Ошибка загрузки статистики:', e);
+      }
+    }
+
+    async function vote(color, btn) {
+      if (localStorage.getItem(VOTE_KEY)) {
+        lockButtons(localStorage.getItem(VOTE_KEY));
+        return;
+      }
+
+      btn.classList.add('pressed');
+      setTimeout(() => btn.classList.remove('pressed'), 180);
+
+      try {
+        const res = await fetch('/api/vote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ color })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        render(data);
+        localStorage.setItem(VOTE_KEY, color);
+        lockButtons(color);
+      } catch (e) {
+        console.error('Ошибка голосования:', e);
+        votedNote.textContent = 'Не удалось отправить голос, попробуйте ещё раз.';
+      }
+    }
+
+    const savedVote = localStorage.getItem(VOTE_KEY);
+    if (savedVote) {
+      lockButtons(savedVote);
+    }
     loadStats();
   </script>
 </body>
