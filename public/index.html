@@ -6,6 +6,7 @@
   <title>Дилема: Красная или Синяя кнопка</title>
   <style>
     * { box-sizing: border-box; }
+
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: radial-gradient(circle at top, #ffffff 0%, #e2e8f0 100%);
@@ -21,7 +22,7 @@
 
     .dilemma-text {
       max-width: 760px;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(15, 23, 42, 0.08);
       border-radius: 20px;
       padding: 24px 28px;
@@ -29,7 +30,7 @@
       font-size: 1.08rem;
       line-height: 1.55;
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
     }
     .dilemma-text p { margin: 0 0 12px; }
     .dilemma-text p:last-child { margin-bottom: 0; }
@@ -38,10 +39,10 @@
 
     .buttons {
       display: flex;
-      gap: 64px;
+      gap: 56px;
       justify-content: center;
       align-items: flex-start;
-      margin-bottom: 40px;
+      margin-bottom: 34px;
       flex-wrap: wrap;
     }
 
@@ -49,72 +50,150 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 8px;
     }
 
-    /* Круглые 3D-кнопки без текста внутри */
+    /* Контейнер 3D-кнопки */
     button.choice {
-      width: 180px;
+      width: 230px;
       height: 180px;
-      border-radius: 50%;
       border: none;
-      cursor: pointer;
+      background: transparent;
+      padding: 0;
       position: relative;
+      cursor: pointer;
       outline: none;
-      transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1),
-                  box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1),
-                  filter 0.2s;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
-    button.choice.red {
-      background: radial-gradient(circle at 35% 30%, #ff7b7b 0%, #ef4444 52%, #991b1b 100%);
+    /* Серебристое металлическое основание */
+    .base {
+      position: absolute;
+      left: 5px;
+      top: 14px;
+      width: 220px;
+      height: 146px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 210deg,
+        #6b7280,
+        #f8fafc 18%,
+        #9ca3af 35%,
+        #ffffff 52%,
+        #6b7280 68%,
+        #d1d5db 82%,
+        #4b5563 95%,
+        #6b7280
+      );
       box-shadow:
-        0 18px 0 #7f1d1d,
-        0 28px 40px rgba(239, 68, 68, 0.35),
-        inset 0 8px 14px rgba(255, 255, 255, 0.55),
-        inset 0 -8px 14px rgba(0, 0, 0, 0.28);
+        0 14px 0 #4b5563,
+        0 20px 0 #374151,
+        0 26px 24px rgba(15, 23, 42, 0.38),
+        inset 0 4px 6px rgba(255, 255, 255, 0.85),
+        inset 0 -6px 10px rgba(0, 0, 0, 0.55);
+      transition: transform 0.12s ease;
     }
 
-    button.choice.blue {
-      background: radial-gradient(circle at 35% 30%, #7cc0ff 0%, #3b82f6 52%, #1e3a8a 100%);
+    /* Внутренняя тёмная выемка под колпачком */
+    .base::before {
+      content: "";
+      position: absolute;
+      inset: 14px 18px 18px 18px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, #111827 0%, #374151 65%, #9ca3af 100%);
       box-shadow:
-        0 18px 0 #1e3a8a,
-        0 28px 40px rgba(59, 130, 246, 0.35),
-        inset 0 8px 14px rgba(255, 255, 255, 0.55),
-        inset 0 -8px 14px rgba(0, 0, 0, 0.28);
+        inset 0 6px 12px rgba(0, 0, 0, 0.85),
+        0 2px 3px rgba(255, 255, 255, 0.6);
     }
 
-    button.choice:hover:not(:disabled) {
-      transform: translateY(-3px);
-      filter: brightness(1.03);
+    /* Сам колпачок (красный/синий) */
+    .cap {
+      position: absolute;
+      left: 30px;
+      top: 24px;
+      width: 170px;
+      height: 116px;
+      border-radius: 50%;
+      transition: transform 0.09s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.09s ease;
+      z-index: 2;
     }
 
-    button.choice:active:not(:disabled),
-    button.choice.pressed {
-      transform: translateY(15px) scale(0.97);
-      box-shadow:
-        0 3px 0 #7f1d1d,
-        0 8px 14px rgba(0, 0, 0, 0.28),
-        inset 0 5px 12px rgba(0, 0, 0, 0.35);
+    /* Блик на верхушке колпачка */
+    .cap::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      top: 12%;
+      width: 56%;
+      height: 36%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 75%);
+      pointer-events: none;
     }
 
-    button.choice.blue:active:not(:disabled),
-    button.choice.blue.pressed {
+    /* Красный колпачок */
+    button.choice.red .cap {
+      background: radial-gradient(ellipse at 35% 25%, #ff7b7b 0%, #ef4444 48%, #dc2626 82%, #991b1b 100%);
       box-shadow:
-        0 3px 0 #1e3a8a,
-        0 8px 14px rgba(0, 0, 0, 0.28),
-        inset 0 5px 12px rgba(0, 0, 0, 0.35);
+        0 12px 0 #b91c1c,
+        0 19px 0 #7f1d1d,
+        0 24px 16px rgba(0, 0, 0, 0.5),
+        inset 0 6px 10px rgba(255, 255, 255, 0.6),
+        inset 0 -8px 12px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Синий колпачок */
+    button.choice.blue .cap {
+      background: radial-gradient(ellipse at 35% 25%, #7cc0ff 0%, #3b82f6 48%, #2563eb 82%, #1e3a8a 100%);
+      box-shadow:
+        0 12px 0 #1d4ed8,
+        0 19px 0 #1e3a8a,
+        0 24px 16px rgba(0, 0, 0, 0.5),
+        inset 0 6px 10px rgba(255, 255, 255, 0.6),
+        inset 0 -8px 12px rgba(0, 0, 0, 0.32);
+    }
+
+    button.choice:hover:not(:disabled) .cap {
+      transform: translateY(-2px);
+    }
+
+    /* Имитация нажатия — колпачок уходит вниз в основание */
+    button.choice:active:not(:disabled) .cap,
+    button.choice.pressed .cap {
+      transform: translateY(11px) scale(0.985);
+    }
+
+    button.choice.red:active:not(:disabled) .cap,
+    button.choice.red.pressed .cap {
+      box-shadow:
+        0 3px 0 #b91c1c,
+        0 6px 0 #7f1d1d,
+        0 9px 8px rgba(0, 0, 0, 0.55),
+        inset 0 8px 14px rgba(0, 0, 0, 0.28),
+        inset 0 3px 6px rgba(255, 255, 255, 0.35);
+    }
+
+    button.choice.blue:active:not(:disabled) .cap,
+    button.choice.blue.pressed .cap {
+      box-shadow:
+        0 3px 0 #1d4ed8,
+        0 6px 0 #1e3a8a,
+        0 9px 8px rgba(0, 0, 0, 0.55),
+        inset 0 8px 14px rgba(0, 0, 0, 0.28),
+        inset 0 3px 6px rgba(255, 255, 255, 0.35);
     }
 
     button.choice:disabled {
       cursor: not-allowed;
-      opacity: 0.72;
+    }
+    button.choice:disabled .cap {
+      filter: brightness(0.95);
     }
 
+    /* Плашка с процентами под каждой кнопкой */
     .btn-pct {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 800;
       padding: 6px 18px;
       border-radius: 999px;
@@ -127,6 +206,7 @@
     .btn-pct.red-pct { color: #dc2626; }
     .btn-pct.blue-pct { color: #2563eb; }
 
+    /* Блок статистики с двумя отдельными полосками */
     .stats {
       width: 100%;
       max-width: 620px;
@@ -138,6 +218,13 @@
       border: 1px solid rgba(15, 23, 42, 0.06);
     }
 
+    .stat-item {
+      margin-bottom: 18px;
+    }
+    .stat-item:last-of-type {
+      margin-bottom: 12px;
+    }
+
     .bar-row {
       display: flex;
       justify-content: space-between;
@@ -146,17 +233,29 @@
       font-size: 0.98rem;
     }
 
-    .bar-bg {
+    .bar-track {
+      width: 100%;
       height: 18px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
-      display: flex;
-      margin-bottom: 18px;
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.12);
     }
 
-    .bar-red { background: linear-gradient(90deg, #f87171, #dc2626); transition: width 0.35s ease; }
-    .bar-blue { background: linear-gradient(90deg, #60a5fa, #2563eb); transition: width 0.35s ease; }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .bar-red {
+      background: linear-gradient(90deg, #f87171, #dc2626);
+    }
+
+    .bar-blue {
+      background: linear-gradient(90deg, #60a5fa, #2563eb);
+    }
 
     .summary-line {
       text-align: center;
@@ -164,7 +263,7 @@
       color: #1e293b;
       font-size: 1rem;
       margin-top: 6px;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid #e2e8f0;
     }
 
@@ -193,29 +292,43 @@
 
   <div class="buttons">
     <div class="choice-wrap">
-      <button id="btn-red" class="choice red" aria-label="Красная кнопка" onclick="vote('red', this)"></button>
+      <button id="btn-red" class="choice red" aria-label="Красная кнопка" onclick="vote('red', this)">
+        <span class="base"></span>
+        <span class="cap"></span>
+      </button>
       <div id="red-btn-pct" class="btn-pct red-pct">0%</div>
     </div>
 
     <div class="choice-wrap">
-      <button id="btn-blue" class="choice blue" aria-label="Синяя кнопка" onclick="vote('blue', this)"></button>
+      <button id="btn-blue" class="choice blue" aria-label="Синяя кнопка" onclick="vote('blue', this)">
+        <span class="base"></span>
+        <span class="cap"></span>
+      </button>
       <div id="blue-btn-pct" class="btn-pct blue-pct">0%</div>
     </div>
   </div>
 
   <div class="stats">
-    <div class="bar-row">
-      <span>🔴 Красная: <span id="red-pct">0%</span></span>
-      <span><span id="red-cnt">0</span> голос.</span>
-    </div>
-    <div class="bar-bg">
-      <div id="bar-red" class="bar-red" style="width: 0%"></div>
-      <div id="bar-blue" class="bar-blue" style="width: 0%"></div>
+    <!-- Красная кнопка + своя красная полоска -->
+    <div class="stat-item">
+      <div class="bar-row">
+        <span>🔴 Красная: <span id="red-pct">0%</span></span>
+        <span><span id="red-cnt">0</span> голос.</span>
+      </div>
+      <div class="bar-track">
+        <div id="bar-red" class="bar-fill bar-red" style="width: 0%"></div>
+      </div>
     </div>
 
-    <div class="bar-row">
-      <span>🔵 Синяя: <span id="blue-pct">0%</span></span>
-      <span><span id="blue-cnt">0</span> голос.</span>
+    <!-- Синяя кнопка + своя синяя полоска -->
+    <div class="stat-item">
+      <div class="bar-row">
+        <span>🔵 Синяя: <span id="blue-pct">0%</span></span>
+        <span><span id="blue-cnt">0</span> голос.</span>
+      </div>
+      <div class="bar-track">
+        <div id="bar-blue" class="bar-fill bar-blue" style="width: 0%"></div>
+      </div>
     </div>
 
     <div id="summary-line" class="summary-line">
@@ -254,11 +367,9 @@
       const redStr = redPct + '%';
       const blueStr = bluePct + '%';
 
-      // Проценты прямо под кнопками
       document.getElementById('red-btn-pct').textContent = redStr;
       document.getElementById('blue-btn-pct').textContent = blueStr;
 
-      // Проценты и счётчики в блоке статистики
       document.getElementById('red-pct').textContent = redStr;
       document.getElementById('blue-pct').textContent = blueStr;
       document.getElementById('red-cnt').textContent = red;
@@ -268,6 +379,7 @@
       document.getElementById('summary-line').textContent =
         `Проголосовало: Красная — ${redStr} · Синяя — ${blueStr}`;
 
+      // Две отдельные полоски
       document.getElementById('bar-red').style.width = redStr;
       document.getElementById('bar-blue').style.width = blueStr;
     }
