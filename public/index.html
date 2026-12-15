@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дилема: Красная или Синяя кнопка</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #111827;
+      color: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    h1 { text-align: center; font-size: 1.6rem; margin-bottom: 8px; }
+    p.subtitle { color: #9ca3af; text-align: center; margin-top: 0; margin-bottom: 28px; }
+    .buttons {
+      display: flex;
+      gap: 20px;
+      width: 100%;
+      max-width: 600px;
+    }
+    button.choice {
+      flex: 1;
+      padding: 40px 20px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: white;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    button.choice:active { transform: scale(0.97); }
+    .red { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+    .blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .stats {
+      margin-top: 32px;
+      width: 100%;
+      max-width: 600px;
+      background: #1f2937;
+      border-radius: 16px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .bar-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .bar-bg {
+      height: 16px;
+      background: #374151;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 20px;
+    }
+    .bar-red { background: #ef4444; transition: width 0.4s; }
+    .bar-blue { background: #3b82f6; transition: width 0.4s; }
+    .total { text-align: center; color: #9ca3af; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <h1>Дилема: нажми на одну кнопку</h1>
+  <p class="subtitle">Красная или Синяя — что выберешь ты?</p>
+
+  <div class="buttons">
+    <button class="choice red" onclick="vote('red')">КРАСНАЯ</button>
+    <button class="choice blue" onclick="vote('blue')">СИНЯЯ</button>
+  </div>
+
+  <div class="stats">
+    <div class="bar-row">
+      <span>🔴 Красная: <span id="red-pct">0%</span></span>
+      <span id="red-cnt">0</span>
+    </div>
+    <div class="bar-bg">
+      <div id="bar-red" class="bar-red" style="width: 0%"></div>
+      <div id="bar-blue" class="bar-blue" style="width: 0%"></div>
+    </div>
+
+    <div class="bar-row">
+      <span>🔵 Синяя: <span id="blue-pct">0%</span></span>
+      <span id="blue-cnt">0</span>
+    </div>
+
+    <div class="total">Всего голосов: <span id="total-cnt">0</span></div>
+  </div>
+
+  <script>
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/stats');
+        const data = await res.json();
+        render(data);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    async function vote(color) {
+      try {
+        const res = await fetch('/api/vote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ color })
+        });
+        const data = await res.json();
+        render(data);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function render(data) {
+      const total = data.red + data.blue;
+      const redPct = total ? Math.round((data.red / total) * 100) : 0;
+      const bluePct = total ? 100 - redPct : 0;
+
+      document.getElementById('red-pct').textContent = redPct + '%';
+      document.getElementById('blue-pct').textContent = bluePct + '%';
+      document.getElementById('red-cnt').textContent = data.red;
+      document.getElementById('blue-cnt').textContent = data.blue;
+      document.getElementById('total-cnt').textContent = total;
+
+      document.getElementById('bar-red').style.width = redPct + '%';
+      document.getElementById('bar-blue').style.width = bluePct + '%';
+    }
+
+    loadStats();
+  </script>
+</body>
+</html>
