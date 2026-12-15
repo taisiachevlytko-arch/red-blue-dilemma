@@ -5,6 +5,7 @@ compatibility_date = "2024-12-01"
 [assets]
 directory = "./public"
 binding = "ASSETS"
+run_worker_first = ["/api/*"]
 
 [vars]
 ADMIN_TOKEN = "myreset67"
@@ -12,4 +13,4 @@ ADMIN_TOKEN = "myreset67"
 [[d1_databases]]
 binding = "DB"
 database_name = "votes-db"
-database_id = "СЮДА_ВСТАВЬ_ID_ТВОЕЙ_БАЗЫ"
+database_id = "5b968096-479d-477d-b553-d45c88ec4c67"
