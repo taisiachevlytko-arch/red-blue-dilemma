@@ -29,7 +29,7 @@
       font-size: 1.08rem;
       line-height: 1.55;
       text-align: center;
-      margin-bottom: 44px;
+      margin-bottom: 40px;
     }
     .dilemma-text p { margin: 0 0 12px; }
     .dilemma-text p:last-child { margin-bottom: 0; }
@@ -38,14 +38,21 @@
 
     .buttons {
       display: flex;
-      gap: 56px;
+      gap: 64px;
       justify-content: center;
-      align-items: center;
-      margin-bottom: 44px;
+      align-items: flex-start;
+      margin-bottom: 40px;
       flex-wrap: wrap;
     }
 
-    /* Круглые 3D-кнопки без текста */
+    .choice-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Круглые 3D-кнопки без текста внутри */
     button.choice {
       width: 180px;
       height: 180px;
@@ -84,7 +91,6 @@
       filter: brightness(1.03);
     }
 
-    /* 3D-нажатие */
     button.choice:active:not(:disabled),
     button.choice.pressed {
       transform: translateY(15px) scale(0.97);
@@ -106,6 +112,20 @@
       cursor: not-allowed;
       opacity: 0.72;
     }
+
+    .btn-pct {
+      font-size: 1.5rem;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      min-width: 92px;
+      text-align: center;
+    }
+    .btn-pct.red-pct { color: #dc2626; }
+    .btn-pct.blue-pct { color: #2563eb; }
 
     .stats {
       width: 100%;
@@ -138,15 +158,25 @@
     .bar-red { background: linear-gradient(90deg, #f87171, #dc2626); transition: width 0.35s ease; }
     .bar-blue { background: linear-gradient(90deg, #60a5fa, #2563eb); transition: width 0.35s ease; }
 
+    .summary-line {
+      text-align: center;
+      font-weight: 700;
+      color: #1e293b;
+      font-size: 1rem;
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+
     .total {
       text-align: center;
       color: #475569;
       font-size: 0.95rem;
-      margin-top: 4px;
+      margin-top: 8px;
     }
 
     .voted-note {
-      margin-top: 14px;
+      margin-top: 10px;
       text-align: center;
       color: #475569;
       font-size: 0.95rem;
@@ -162,14 +192,21 @@
   </div>
 
   <div class="buttons">
-    <button id="btn-red" class="choice red" aria-label="Красная кнопка" onclick="vote('red', this)"></button>
-    <button id="btn-blue" class="choice blue" aria-label="Синяя кнопка" onclick="vote('blue', this)"></button>
+    <div class="choice-wrap">
+      <button id="btn-red" class="choice red" aria-label="Красная кнопка" onclick="vote('red', this)"></button>
+      <div id="red-btn-pct" class="btn-pct red-pct">0%</div>
+    </div>
+
+    <div class="choice-wrap">
+      <button id="btn-blue" class="choice blue" aria-label="Синяя кнопка" onclick="vote('blue', this)"></button>
+      <div id="blue-btn-pct" class="btn-pct blue-pct">0%</div>
+    </div>
   </div>
 
   <div class="stats">
     <div class="bar-row">
       <span>🔴 Красная: <span id="red-pct">0%</span></span>
-      <span id="red-cnt">0</span>
+      <span><span id="red-cnt">0</span> голос.</span>
     </div>
     <div class="bar-bg">
       <div id="bar-red" class="bar-red" style="width: 0%"></div>
@@ -178,9 +215,12 @@
 
     <div class="bar-row">
       <span>🔵 Синяя: <span id="blue-pct">0%</span></span>
-      <span id="blue-cnt">0</span>
+      <span><span id="blue-cnt">0</span> голос.</span>
     </div>
 
+    <div id="summary-line" class="summary-line">
+      Проголосовало: Красная — 0% · Синяя — 0%
+    </div>
     <div class="total">Всего голосов: <span id="total-cnt">0</span></div>
     <div id="voted-note" class="voted-note"></div>
   </div>
@@ -203,17 +243,33 @@
       const red = Number(data.red) || 0;
       const blue = Number(data.blue) || 0;
       const total = red + blue;
-      const redPct = total ? Math.round((red / total) * 100) : 0;
-      const bluePct = total ? 100 - redPct : 0;
 
-      document.getElementById('red-pct').textContent = redPct + '%';
-      document.getElementById('blue-pct').textContent = bluePct + '%';
+      let redPct = 0;
+      let bluePct = 0;
+      if (total > 0) {
+        redPct = Math.round((red / total) * 100);
+        bluePct = 100 - redPct;
+      }
+
+      const redStr = redPct + '%';
+      const blueStr = bluePct + '%';
+
+      // Проценты прямо под кнопками
+      document.getElementById('red-btn-pct').textContent = redStr;
+      document.getElementById('blue-btn-pct').textContent = blueStr;
+
+      // Проценты и счётчики в блоке статистики
+      document.getElementById('red-pct').textContent = redStr;
+      document.getElementById('blue-pct').textContent = blueStr;
       document.getElementById('red-cnt').textContent = red;
       document.getElementById('blue-cnt').textContent = blue;
       document.getElementById('total-cnt').textContent = total;
 
-      document.getElementById('bar-red').style.width = redPct + '%';
-      document.getElementById('bar-blue').style.width = bluePct + '%';
+      document.getElementById('summary-line').textContent =
+        `Проголосовало: Красная — ${redStr} · Синяя — ${blueStr}`;
+
+      document.getElementById('bar-red').style.width = redStr;
+      document.getElementById('bar-blue').style.width = blueStr;
     }
 
     async function loadStats() {
