@@ -1,10 +1,15 @@
 name = "red-blue-dilemma"
+main = "worker.js"
 compatibility_date = "2024-12-01"
 
 [assets]
 directory = "./public"
+binding = "ASSETS"
+
+[vars]
+ADMIN_TOKEN = "myreset67"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "votes-db"
-database_id = "ВСТАВЬ_СЮДА_ID_ТВОЕЙ_БАЗЫ"
+database_id = "СЮДА_ВСТАВЬ_ID_ТВОЕЙ_БАЗЫ"
