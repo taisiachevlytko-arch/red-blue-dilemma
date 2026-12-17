@@ -13,52 +13,114 @@
       color: #0f172a;
       min-height: 100vh;
       margin: 0;
-      padding: 32px 16px;
+      padding: 28px 16px 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Боковые декоративные картинки (4, 5, 6, 7, 8) */
+    .side-gallery {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.88;
+    }
+    .side-gallery.left { left: 18px; }
+    .side-gallery.right { right: 18px; }
+
+    .side-gallery img {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      filter: saturate(0.95);
+    }
+
+    @media (max-width: 1280px) {
+      .side-gallery img { width: 130px; height: 130px; }
+    }
+    @media (max-width: 1080px) {
+      .side-gallery { display: none; }
+    }
+
+    .main-content {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Верхняя кнопка подробной информации */
+    .top-info-btn {
+      margin-bottom: 20px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(37, 99, 235, 0.25);
+      background: #ffffff;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s;
+    }
+    .top-info-btn:hover {
+      transform: translateY(-2px);
+      background: #eff6ff;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
     }
 
     .dilemma-text {
-      max-width: 760px;
-      background: rgba(255, 255, 255, 0.88);
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid rgba(15, 23, 42, 0.08);
       border-radius: 20px;
-      padding: 24px 28px;
+      padding: 22px 26px;
       box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       line-height: 1.55;
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 22px;
     }
-    .dilemma-text p { margin: 0 0 12px; }
+    .dilemma-text p { margin: 0 0 10px; }
     .dilemma-text p:last-child { margin-bottom: 0; }
     .red-text { color: #b91c1c; font-weight: 700; }
     .blue-text { color: #1d4ed8; font-weight: 700; }
 
     /* Предупреждение до голосования */
     .pre-vote-hint {
-      max-width: 620px;
       width: 100%;
       background: #fff7ed;
       border: 1px solid #fdba74;
       color: #9a3412;
       border-radius: 14px;
-      padding: 12px 18px;
+      padding: 11px 18px;
       text-align: center;
       font-weight: 600;
-      font-size: 0.98rem;
-      margin-bottom: 24px;
-      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.12);
+      font-size: 0.96rem;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.1);
     }
 
     .buttons {
       display: flex;
-      gap: 60px;
+      gap: 68px;
       justify-content: center;
       align-items: flex-start;
-      margin-bottom: 34px;
+      margin-bottom: 26px;
       flex-wrap: wrap;
     }
 
@@ -66,13 +128,13 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    /* Контейнер более объёмной 3D-кнопки */
+    /* ================= 3D-КНОПКА КАК НА КАРТИНКЕ 3 ================= */
     button.choice {
-      width: 264px;
-      height: 214px;
+      width: 250px;
+      height: 200px;
       border: none;
       background: transparent;
       padding: 0;
@@ -81,149 +143,160 @@
       outline: none;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    /* Более массивное серебристое металлическое основание */
-    .base {
+    /* Серебристый металлический ободок (основание) */
+    .metal-ring {
       position: absolute;
-      left: 4px;
-      top: 14px;
-      width: 256px;
-      height: 176px;
+      left: 5px;
+      top: 58px;
+      width: 240px;
+      height: 128px;
       border-radius: 50%;
-      background: conic-gradient(
-        from 210deg,
-        #4b5563,
-        #f8fafc 18%,
-        #9ca3af 35%,
-        #ffffff 52%,
-        #6b7280 68%,
-        #d1d5db 82%,
-        #374151 95%,
-        #4b5563
-      );
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,0.18) 0px,
+          rgba(255,255,255,0.18) 2px,
+          rgba(0,0,0,0.06) 2px,
+          rgba(0,0,0,0.06) 5px
+        ),
+        linear-gradient(90deg, #737a82 0%, #d9dee3 18%, #ffffff 38%, #aab1b8 60%, #e5e9ec 78%, #636a72 100%);
       box-shadow:
-        0 20px 0 #4b5563,
-        0 30px 0 #374151,
-        0 40px 28px rgba(15, 23, 42, 0.42),
-        inset 0 5px 8px rgba(255, 255, 255, 0.9),
-        inset 0 -8px 12px rgba(0, 0, 0, 0.6);
-      transition: transform 0.12s ease;
+        0 10px 0 #5c636b,
+        0 18px 26px rgba(15, 23, 42, 0.38),
+        inset 0 3px 5px rgba(255, 255, 255, 0.85),
+        inset 0 -5px 8px rgba(0, 0, 0, 0.45);
     }
 
-    /* Внутренняя тёмная выемка под колпачком */
-    .base::before {
+    /* Внутренняя тёмная выемка в металлическом кольце */
+    .metal-ring::before {
       content: "";
       position: absolute;
-      inset: 16px 20px 20px 20px;
+      inset: 10px 18px 22px 18px;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, #0f172a 0%, #374151 62%, #9ca3af 100%);
+      background: radial-gradient(ellipse at center, #111827 0%, #1f2937 68%, #4b5563 100%);
       box-shadow:
-        inset 0 8px 14px rgba(0, 0, 0, 0.9),
-        0 2px 4px rgba(255, 255, 255, 0.65);
+        inset 0 6px 12px rgba(0, 0, 0, 0.9),
+        0 2px 3px rgba(255, 255, 255, 0.65);
     }
 
-    /* Увеличенный объёмный колпачок */
-    .cap {
+    /* Группа колпачка (боковая стенка + верхняя плоскость) */
+    .cap-3d {
       position: absolute;
-      left: 32px;
+      left: 31px;
       top: 22px;
-      width: 200px;
-      height: 142px;
-      border-radius: 50%;
-      transition: transform 0.09s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.09s ease;
+      width: 188px;
+      height: 136px;
       z-index: 2;
+      transition: transform 0.1s cubic-bezier(0.2, 0.85, 0.25, 1);
     }
 
-    /* Блик на верхушке колпачка */
-    .cap::after {
+    /* Боковая цилиндрическая часть колпачка */
+    .cap-side {
+      position: absolute;
+      left: 0;
+      top: 24px;
+      width: 188px;
+      height: 112px;
+      border-radius: 50% / 42%;
+      transition: height 0.1s cubic-bezier(0.2, 0.85, 0.25, 1), top 0.1s cubic-bezier(0.2, 0.85, 0.25, 1);
+    }
+
+    button.choice.red .cap-side {
+      background: linear-gradient(90deg, #7f1d1d 0%, #dc2626 24%, #ff6b6b 48%, #dc2626 74%, #7f1d1d 100%);
+      box-shadow:
+        inset 0 -8px 12px rgba(0, 0, 0, 0.45),
+        0 16px 20px rgba(0, 0, 0, 0.42);
+    }
+
+    button.choice.blue .cap-side {
+      background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 24%, #60a5fa 48%, #2563eb 74%, #1e3a8a 100%);
+      box-shadow:
+        inset 0 -8px 12px rgba(0, 0, 0, 0.45),
+        0 16px 20px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Верхняя глянцевая крышка колпачка */
+    .cap-top {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 188px;
+      height: 118px;
+      border-radius: 50%;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    button.choice.red .cap-top {
+      background: radial-gradient(ellipse at 36% 28%, #ff9a9a 0%, #ef4444 44%, #dc2626 82%, #991b1b 100%);
+      box-shadow:
+        inset 0 6px 10px rgba(255, 255, 255, 0.55),
+        inset 0 -6px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    button.choice.blue .cap-top {
+      background: radial-gradient(ellipse at 36% 28%, #93c5fd 0%, #3b82f6 44%, #2563eb 82%, #1e3a8a 100%);
+      box-shadow:
+        inset 0 6px 10px rgba(255, 255, 255, 0.55),
+        inset 0 -6px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Мягкий блик на крышке */
+    .cap-top::after {
       content: "";
       position: absolute;
-      left: 21%;
-      top: 11%;
-      width: 58%;
+      left: 16%;
+      top: 10%;
+      width: 60%;
       height: 38%;
       border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 75%);
-      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0) 75%);
     }
 
-    /* Красный колпачок */
-    button.choice.red .cap {
-      background: radial-gradient(ellipse at 35% 25%, #ff7b7b 0%, #ef4444 48%, #dc2626 82%, #991b1b 100%);
-      box-shadow:
-        0 16px 0 #b91c1c,
-        0 24px 0 #7f1d1d,
-        0 30px 20px rgba(0, 0, 0, 0.52),
-        inset 0 8px 12px rgba(255, 255, 255, 0.65),
-        inset 0 -10px 14px rgba(0, 0, 0, 0.35);
-    }
-
-    /* Синий колпачок */
-    button.choice.blue .cap {
-      background: radial-gradient(ellipse at 35% 25%, #7cc0ff 0%, #3b82f6 48%, #2563eb 82%, #1e3a8a 100%);
-      box-shadow:
-        0 16px 0 #1d4ed8,
-        0 24px 0 #1e3a8a,
-        0 30px 20px rgba(0, 0, 0, 0.52),
-        inset 0 8px 12px rgba(255, 255, 255, 0.65),
-        inset 0 -10px 14px rgba(0, 0, 0, 0.35);
-    }
-
-    button.choice:hover:not(:disabled) .cap {
+    button.choice:hover:not(:disabled) .cap-3d {
       transform: translateY(-2px);
     }
 
-    /* Имитация нажатия — колпачок уходит глубже вниз */
-    button.choice:active:not(:disabled) .cap,
-    button.choice.pressed .cap {
-      transform: translateY(15px) scale(0.985);
+    /* РЕАЛЬНАЯ АНИМАЦИЯ НАЖАТИЯ: колпачок опускается в металлическое кольцо */
+    button.choice:active:not(:disabled) .cap-3d,
+    button.choice.pressed .cap-3d {
+      transform: translateY(16px) scaleY(0.94);
     }
-
-    button.choice.red:active:not(:disabled) .cap,
-    button.choice.red.pressed .cap {
-      box-shadow:
-        0 3px 0 #b91c1c,
-        0 6px 0 #7f1d1d,
-        0 10px 8px rgba(0, 0, 0, 0.58),
-        inset 0 10px 16px rgba(0, 0, 0, 0.3),
-        inset 0 4px 8px rgba(255, 255, 255, 0.35);
-    }
-
-    button.choice.blue:active:not(:disabled) .cap,
-    button.choice.blue.pressed .cap {
-      box-shadow:
-        0 3px 0 #1d4ed8,
-        0 6px 0 #1e3a8a,
-        0 10px 8px rgba(0, 0, 0, 0.58),
-        inset 0 10px 16px rgba(0, 0, 0, 0.3),
-        inset 0 4px 8px rgba(255, 255, 255, 0.35);
+    button.choice:active:not(:disabled) .cap-side,
+    button.choice.pressed .cap-side {
+      height: 86px;
+      top: 28px;
     }
 
     button.choice:disabled {
       cursor: not-allowed;
     }
-    button.choice:disabled .cap {
+    button.choice:disabled .cap-top {
       filter: brightness(0.95);
     }
 
     .btn-pct {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 800;
-      padding: 6px 18px;
+      padding: 5px 18px;
       border-radius: 999px;
       background: #ffffff;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
       border: 1px solid rgba(15, 23, 42, 0.06);
-      min-width: 92px;
+      min-width: 88px;
       text-align: center;
     }
     .btn-pct.red-pct { color: #dc2626; }
     .btn-pct.blue-pct { color: #2563eb; }
 
+    /* Статистика */
     .stats {
       width: 100%;
-      max-width: 620px;
       background: #ffffff;
       color: #0f172a;
       border-radius: 20px;
@@ -232,12 +305,8 @@
       border: 1px solid rgba(15, 23, 42, 0.06);
     }
 
-    .stat-item {
-      margin-bottom: 18px;
-    }
-    .stat-item:last-of-type {
-      margin-bottom: 12px;
-    }
+    .stat-item { margin-bottom: 18px; }
+    .stat-item:last-of-type { margin-bottom: 12px; }
 
     .bar-row {
       display: flex;
@@ -295,14 +364,17 @@
     .post-vote-section {
       display: none;
       width: 100%;
-      max-width: 760px;
       margin-top: 24px;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
     }
     .post-vote-section.visible {
-      display: block;
+      display: flex;
     }
 
     .thanks-banner {
+      width: 100%;
       background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
       border: 1px solid #6ee7b7;
       color: #065f46;
@@ -312,107 +384,232 @@
       font-size: 1.25rem;
       font-weight: 800;
       box-shadow: 0 10px 24px rgba(16, 185, 129, 0.16);
-      margin-bottom: 16px;
     }
 
     .learn-more-title {
       text-align: center;
       font-weight: 700;
       color: #334155;
-      margin-bottom: 12px;
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+
+    .open-details-btn {
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .open-details-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(37, 99, 235, 0.36);
+    }
+
+    /* ================= МОДАЛЬНАЯ ШТОРКА С ИНФОРМАЦИЕЙ ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 720px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 24px;
+      padding: 28px 30px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+      position: relative;
+      line-height: 1.6;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 12px;
+    }
+    .modal-close:hover { background: #e2e8f0; }
+
+    .modal-card h2 {
+      margin: 0 0 14px;
+      font-size: 1.4rem;
+      color: #0f172a;
+    }
+
+    .modal-card p {
+      margin: 0 0 12px;
       font-size: 1rem;
     }
 
-    .paradox-box {
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.09);
-      border-left: 5px solid #6366f1;
-      border-radius: 18px;
-      padding: 22px 26px;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
-      line-height: 1.6;
-      color: #1e293b;
-      font-size: 0.98rem;
+    .modal-card .highlight-red { color: #b91c1c; font-weight: 700; }
+    .modal-card .highlight-blue { color: #1d4ed8; font-weight: 700; }
+
+    .modal-divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 18px 0;
     }
 
-    .paradox-box p {
-      margin: 0 0 12px;
+    .paradox-box {
+      background: #f8fafc;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-left: 5px solid #6366f1;
+      border-radius: 16px;
+      padding: 18px 20px;
+      font-size: 0.98rem;
     }
-    .paradox-box p:last-child {
-      margin-bottom: 0;
-    }
+    .paradox-box p { margin: 0 0 10px; }
+    .paradox-box p:last-child { margin-bottom: 0; }
   </style>
 </head>
 <body>
 
-  <div class="dilemma-text">
-    <p><span class="red-text">Красная кнопка</span> гарантирует выживание тому, кто её нажал, независимо от выбора других.</p>
-    <p><span class="blue-text">Синяя кнопка</span> спасает всех, только если её выберут не меньше 50 % людей — иначе выбравшие её погибнут.</p>
+  <!-- Боковые картинки (4, 5, 6 — слева; 7, 8 — справа) -->
+  <div class="side-gallery left" aria-hidden="true">
+    <img src="/images/4.jpg" alt="" onerror="this.style.display='none'">
+    <img src="/images/5.jpg" alt="" onerror="this.style.display='none'">
+    <img src="/images/6.jpg" alt="" onerror="this.style.display='none'">
+  </div>
+  <div class="side-gallery right" aria-hidden="true">
+    <img src="/images/7.jpg" alt="" onerror="this.style.display='none'">
+    <img src="/images/8.jpg" alt="" onerror="this.style.display='none'">
   </div>
 
-  <!-- Видно только до голосования -->
-  <div id="pre-vote-hint" class="pre-vote-hint">
-    Внимание: выбрать можно только один раз — изменить свой голос после нажатия нельзя.
-  </div>
+  <div class="main-content">
 
-  <div class="buttons">
-    <div class="choice-wrap">
-      <button id="btn-red" class="choice red" aria-label="Красная кнопка" onclick="vote('red', this)">
-        <span class="base"></span>
-        <span class="cap"></span>
+    <!-- Кнопка подробной информации вверху -->
+    <button class="top-info-btn" onclick="openModal()">
+      📖 Подробнее о дилемме
+    </button>
+
+    <div class="dilemma-text">
+      <p><span class="red-text">Красная кнопка</span> гарантирует выживание тому, кто её нажал, независимо от выбора других.</p>
+      <p><span class="blue-text">Синяя кнопка</span> спасает всех, только если её выберут не меньше 50 % людей — иначе выбравшие её погибнут.</p>
+    </div>
+
+    <!-- Предупреждение до голосования -->
+    <div id="pre-vote-hint" class="pre-vote-hint">
+      Внимание: проголосовать можно только один раз — изменить свой выбор после нажатия нельзя.
+    </div>
+
+    <div class="buttons">
+      <div class="choice-wrap">
+        <button id="btn-red" class="choice red" aria-label="Красная кнопка" onclick="vote('red', this)">
+          <span class="metal-ring"></span>
+          <span class="cap-3d">
+            <span class="cap-side"></span>
+            <span class="cap-top"></span>
+          </span>
+        </button>
+        <div id="red-btn-pct" class="btn-pct red-pct">0%</div>
+      </div>
+
+      <div class="choice-wrap">
+        <button id="btn-blue" class="choice blue" aria-label="Синяя кнопка" onclick="vote('blue', this)">
+          <span class="metal-ring"></span>
+          <span class="cap-3d">
+            <span class="cap-side"></span>
+            <span class="cap-top"></span>
+          </span>
+        </button>
+        <div id="blue-btn-pct" class="btn-pct blue-pct">0%</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <div class="bar-row">
+          <span>🔴 Красная: <span id="red-pct">0%</span></span>
+          <span><span id="red-cnt">0</span> голос.</span>
+        </div>
+        <div class="bar-track">
+          <div id="bar-red" class="bar-fill bar-red" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="stat-item">
+        <div class="bar-row">
+          <span>🔵 Синяя: <span id="blue-pct">0%</span></span>
+          <span><span id="blue-cnt">0</span> голос.</span>
+        </div>
+        <div class="bar-track">
+          <div id="bar-blue" class="bar-fill bar-blue" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="summary-line" class="summary-line">
+        Проголосовало: Красная — 0% · Синяя — 0%
+      </div>
+      <div class="total">Всего голосов: <span id="total-cnt">0</span></div>
+      <div id="voted-note" class="voted-note"></div>
+    </div>
+
+    <!-- Блок после голосования -->
+    <div id="post-vote-section" class="post-vote-section">
+      <div class="thanks-banner">
+        Спасибо за ваш голос!
+      </div>
+      <div class="learn-more-title">
+        Ознакомиться поподробнее с дилеммой можно здесь:
+      </div>
+      <button class="open-details-btn" onclick="openModal()">
+        Открыть подробную информацию
       </button>
-      <div id="red-btn-pct" class="btn-pct red-pct">0%</div>
     </div>
 
-    <div class="choice-wrap">
-      <button id="btn-blue" class="choice blue" aria-label="Синяя кнопка" onclick="vote('blue', this)">
-        <span class="base"></span>
-        <span class="cap"></span>
-      </button>
-      <div id="blue-btn-pct" class="btn-pct blue-pct">0%</div>
-    </div>
   </div>
 
-  <div class="stats">
-    <div class="stat-item">
-      <div class="bar-row">
-        <span>🔴 Красная: <span id="red-pct">0%</span></span>
-        <span><span id="red-cnt">0</span> голос.</span>
-      </div>
-      <div class="bar-track">
-        <div id="bar-red" class="bar-fill bar-red" style="width: 0%"></div>
-      </div>
-    </div>
+  <!-- Модальная шторка с информацией -->
+  <div id="info-modal" class="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">✕</button>
+      <h2>Дилемма красной и синей кнопки</h2>
 
-    <div class="stat-item">
-      <div class="bar-row">
-        <span>🔵 Синяя: <span id="blue-pct">0%</span></span>
-        <span><span id="blue-cnt">0</span> голос.</span>
-      </div>
-      <div class="bar-track">
-        <div id="bar-blue" class="bar-fill bar-blue" style="width: 0%"></div>
-      </div>
-    </div>
+      <p>Дилемма красной и синей кнопки — это вирусный мысленный эксперимент (интернет-мем), который стал популярен в 2023–2026 годах. По сути, это вариация дилеммы заключённого из теории игр: выбор одного человека влияет на судьбу всех, но при этом участники не могут договориться между собой.</p>
 
-    <div id="summary-line" class="summary-line">
-      Проголосовало: Красная — 0% · Синяя — 0%
-    </div>
-    <div class="total">Всего голосов: <span id="total-cnt">0</span></div>
-    <div id="voted-note" class="voted-note"></div>
-  </div>
+      <p>Перед каждым человеком на Земле — две кнопки. Нужно выбрать одну, не зная, что выбрали остальные:</p>
 
-  <!-- Появляется после голосования -->
-  <div id="post-vote-section" class="post-vote-section">
-    <div class="thanks-banner">
-      Спасибо за ваш голос!
-    </div>
-    <div class="learn-more-title">
-      Ознакомиться поподробнее с дилеммой можно тут:
-    </div>
-    <div class="paradox-box">
-      <p>Это не констатация «ничья сторона не права», а отражение парадокса дилеммы: нет универсального «правильного» ответа. Выбор зависит от ценностной ориентации.</p>
-      <p>Кто-то считает красной рациональной: ты берёшь ответственность за себя, не требуешь чужой жертвы.</p>
-      <p>Кто-то выбирает синюю из альтруизма: не хочет быть причастным к возможной гибели других, надеется на коллективное решение.</p>
+      <p><span class="highlight-red">Красная кнопка</span> — гарантирует выживание тому, кто её нажал. Но если больше половины людей выберут красную, то выживут только те, кто нажал красную; все, кто выбрал синюю, погибнут.</p>
+
+      <p><span class="highlight-blue">Синяя кнопка</span> — выживут все, если её нажмут более 50%. Если синюю нажмут меньше 50%, то погибнут все, кто её нажал.</p>
+
+      <p><strong>Ключевое условие:</strong> координироваться с другими нельзя, нельзя узнать чужой выбор и изменить решение после него.</p>
+
+      <div class="modal-divider"></div>
+
+      <div class="paradox-box">
+        <p>Это не констатация «ничья сторона не права», а отражение парадокса дилеммы: нет универсального «правильного» ответа. Выбор зависит от ценностной ориентации.</p>
+        <p>Кто-то считает красной рациональной: ты берёшь ответственность за себя, не требуешь чужой жертвы.</p>
+        <p>Кто-то выбирает синюю из альтруизма: не хочет быть причастным к возможной гибели других, надеется на коллективное решение.</p>
+      </div>
     </div>
   </div>
 
@@ -423,6 +620,17 @@
     const votedNote = document.getElementById('voted-note');
     const preVoteHint = document.getElementById('pre-vote-hint');
     const postVoteSection = document.getElementById('post-vote-section');
+    const infoModal = document.getElementById('info-modal');
+
+    function openModal() {
+      infoModal.classList.add('open');
+    }
+    function closeModal() {
+      infoModal.classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
 
     function lockButtons(color) {
       btnRed.disabled = true;
@@ -483,7 +691,7 @@
       }
 
       btn.classList.add('pressed');
-      setTimeout(() => btn.classList.remove('pressed'), 180);
+      setTimeout(() => btn.classList.remove('pressed'), 220);
 
       try {
         const res = await fetch('/api/vote', {
