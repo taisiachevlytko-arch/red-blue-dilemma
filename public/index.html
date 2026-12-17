@@ -63,24 +63,33 @@
       z-index: 2;
     }
 
-    /* Верхняя кнопка подробной информации */
-    .top-info-btn {
+    /* Верхняя панель кнопок (чуть левее) */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 20px;
-      padding: 11px 22px;
+      width: 100%;
+      justify-content: flex-start;
+      padding-left: 4px;
+    }
+
+    .top-info-btn {
+      padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(37, 99, 235, 0.22);
       background: #ffffff;
       color: #1e40af;
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.1);
       transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s;
     }
     .top-info-btn:hover {
       transform: translateY(-2px);
       background: #eff6ff;
-      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
+      box-shadow: 0 12px 22px rgba(37, 99, 235, 0.16);
     }
 
     .dilemma-text {
@@ -131,7 +140,7 @@
       gap: 10px;
     }
 
-    /* ================= 3D-КНОПКА КАК НА КАРТИНКЕ 3 ================= */
+    /* ================= 3D-КНОПКА ================= */
     button.choice {
       width: 250px;
       height: 200px;
@@ -148,7 +157,6 @@
       justify-content: center;
     }
 
-    /* Серебристый металлический ободок (основание) */
     .metal-ring {
       position: absolute;
       left: 5px;
@@ -172,7 +180,6 @@
         inset 0 -6px 10px rgba(0, 0, 0, 0.5);
     }
 
-    /* Внутренняя тёмная выемка в металлическом кольце */
     .metal-ring::before {
       content: "";
       position: absolute;
@@ -184,7 +191,6 @@
         0 2px 4px rgba(255, 255, 255, 0.7);
     }
 
-    /* Группа колпачка */
     .cap-3d {
       position: absolute;
       left: 31px;
@@ -195,7 +201,6 @@
       transition: transform 0.1s cubic-bezier(0.2, 0.85, 0.25, 1);
     }
 
-    /* Боковая цилиндрическая часть колпачка */
     .cap-side {
       position: absolute;
       left: 0;
@@ -220,7 +225,6 @@
         0 16px 20px rgba(0, 0, 0, 0.45);
     }
 
-    /* Верхняя глянцевая крышка колпачка */
     .cap-top {
       position: absolute;
       left: 0;
@@ -246,7 +250,6 @@
         inset 0 -6px 10px rgba(0, 0, 0, 0.25);
     }
 
-    /* Мягкий блик на крышке */
     .cap-top::after {
       content: "";
       position: absolute;
@@ -262,7 +265,6 @@
       transform: translateY(-2px);
     }
 
-    /* РЕАЛЬНАЯ АНИМАЦИЯ НАЖАТИЯ: колпачок опускается в металлическое кольцо */
     button.choice:active:not(:disabled) .cap-3d,
     button.choice.pressed .cap-3d {
       transform: translateY(17px) scaleY(0.94);
@@ -273,12 +275,8 @@
       top: 30px;
     }
 
-    button.choice:disabled {
-      cursor: not-allowed;
-    }
-    button.choice:disabled .cap-top {
-      filter: brightness(0.95);
-    }
+    button.choice:disabled { cursor: not-allowed; }
+    button.choice:disabled .cap-top { filter: brightness(0.95); }
 
     .btn-pct {
       font-size: 1.4rem;
@@ -369,9 +367,7 @@
       align-items: center;
       gap: 12px;
     }
-    .post-vote-section.visible {
-      display: flex;
-    }
+    .post-vote-section.visible { display: flex; }
 
     .thanks-banner {
       width: 100%;
@@ -411,7 +407,7 @@
       box-shadow: 0 14px 26px rgba(37, 99, 235, 0.36);
     }
 
-    /* ================= МОДАЛЬНАЯ ШТОРКА ================= */
+    /* ================= МОДАЛЬНЫЕ ОКНА ================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -423,14 +419,12 @@
       padding: 20px;
       z-index: 100;
     }
-    .modal-overlay.open {
-      display: flex;
-    }
+    .modal-overlay.open { display: flex; }
 
     .modal-card {
       width: 100%;
       max-width: 720px;
-      max-height: 86vh;
+      max-height: 88vh;
       overflow-y: auto;
       background: #ffffff;
       color: #0f172a;
@@ -455,6 +449,7 @@
       font-weight: 700;
       cursor: pointer;
       margin-left: 12px;
+      z-index: 5;
     }
     .modal-close:hover { background: #e2e8f0; }
 
@@ -488,11 +483,166 @@
     }
     .paradox-box p { margin: 0 0 10px; }
     .paradox-box p:last-child { margin-bottom: 0; }
+
+    /* ================= ТЕСТ (ИДЕЯ 1) ================= */
+    .quiz-progress {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .quiz-question {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: #0f172a;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .quiz-option:hover {
+      border-color: #6366f1;
+      background: #eef2ff;
+      transform: translateX(4px);
+    }
+
+    .result-card {
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 20px 22px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .result-bar-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.96rem;
+    }
+
+    .result-track {
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .result-fill-red { background: linear-gradient(90deg, #f87171, #dc2626); height: 100%; }
+    .result-fill-blue { background: linear-gradient(90deg, #60a5fa, #2563eb); height: 100%; }
+
+    .archetype-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      color: #3730a3;
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 14px;
+    }
+
+    /* ================= КУБИК ДИЛЕММ (ИДЕЯ 4) ================= */
+    .dice-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .dice-btn {
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      border: none;
+      background: linear-gradient(145deg, #ffffff, #dbeafe);
+      box-shadow:
+        0 12px 0 #94a3b8,
+        0 20px 28px rgba(15, 23, 42, 0.25),
+        inset 0 3px 6px rgba(255, 255, 255, 0.9);
+      font-size: 3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      user-select: none;
+    }
+    .dice-btn:hover { transform: translateY(-2px); }
+    .dice-btn:active {
+      transform: translateY(8px);
+      box-shadow:
+        0 4px 0 #94a3b8,
+        0 8px 14px rgba(15, 23, 42, 0.25);
+    }
+    .dice-btn.rolling {
+      animation: diceShake 0.6s ease-in-out;
+    }
+    @keyframes diceShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-18deg) scale(1.06); }
+      50% { transform: rotate(20deg) scale(0.96); }
+      75% { transform: rotate(-12deg) scale(1.04); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .dice-result-box {
+      display: none;
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 20px 22px;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #2563eb;
+      margin-top: 10px;
+    }
+    .dice-result-box.visible { display: block; }
+
+    .dice-num-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    .dice-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: #0f172a;
+    }
+
+    .dice-perspectives {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.94rem;
+      color: #334155;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Боковые картинки (4, 5, 6 — слева; 7, 8 — справа) -->
+  <!-- Боковые картинки -->
   <div class="side-gallery left" aria-hidden="true">
     <img src="/images/file4.webp" alt="">
     <img src="/images/file5.webp" alt="">
@@ -505,17 +655,18 @@
 
   <div class="main-content">
 
-    <!-- Кнопка подробной информации вверху -->
-    <button class="top-info-btn" onclick="openModal()">
-      📖 Подробнее о дилемме
-    </button>
+    <!-- Верхние кнопки (слева) -->
+    <div class="top-nav">
+      <button class="top-info-btn" onclick="openQuiz()">🎭 Тест: кто ты в дилемме</button>
+      <button class="top-info-btn" onclick="openDiceModal()">🎲 Кубик дилемм</button>
+      <button class="top-info-btn" onclick="openModal()">📖 Подробнее о дилемме</button>
+    </div>
 
     <div class="dilemma-text">
       <p><span class="red-text">Красная кнопка</span> гарантирует выживание тому, кто её нажал, независимо от выбора других.</p>
       <p><span class="blue-text">Синяя кнопка</span> спасает всех, только если её выберут не меньше 50 % людей — иначе выбравшие её погибнут.</p>
     </div>
 
-    <!-- Предупреждение до голосования -->
     <div id="pre-vote-hint" class="pre-vote-hint">
       Внимание: проголосовать можно только один раз — изменить свой выбор после нажатия нельзя.
     </div>
@@ -572,39 +723,25 @@
       <div id="voted-note" class="voted-note"></div>
     </div>
 
-    <!-- Блок после голосования -->
     <div id="post-vote-section" class="post-vote-section">
-      <div class="thanks-banner">
-        Спасибо за ваш голос!
-      </div>
-      <div class="learn-more-title">
-        Ознакомиться поподробнее с дилеммой можно здесь:
-      </div>
-      <button class="open-details-btn" onclick="openModal()">
-        Открыть подробную информацию
-      </button>
+      <div class="thanks-banner">Спасибо за ваш голос!</div>
+      <div class="learn-more-title">Ознакомиться поподробнее с дилеммой можно здесь:</div>
+      <button class="open-details-btn" onclick="openModal()">Открыть подробную информацию</button>
     </div>
 
   </div>
 
-  <!-- Модальная шторка с информацией -->
-  <div id="info-modal" class="modal-overlay" onclick="if(event.target===this) closeModal()">
+  <!-- МОДАЛКА 1: Подробнее о дилемме -->
+  <div id="info-modal" class="modal-overlay" onclick="if(event.target===this) closeModal('info-modal')">
     <div class="modal-card">
-      <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">✕</button>
+      <button class="modal-close" onclick="closeModal('info-modal')">✕</button>
       <h2>Дилемма красной и синей кнопки</h2>
-
       <p>Дилемма красной и синей кнопки — это вирусный мысленный эксперимент (интернет-мем), который стал популярен в 2023–2026 годах. По сути, это вариация дилеммы заключённого из теории игр: выбор одного человека влияет на судьбу всех, но при этом участники не могут договориться между собой.</p>
-
       <p>Перед каждым человеком на Земле — две кнопки. Нужно выбрать одну, не зная, что выбрали остальные:</p>
-
       <p><span class="highlight-red">Красная кнопка</span> — гарантирует выживание тому, кто её нажал. Но если больше половины людей выберут красную, то выживут только те, кто нажал красную; все, кто выбрал синюю, погибнут.</p>
-
       <p><span class="highlight-blue">Синяя кнопка</span> — выживут все, если её нажмут более 50%. Если синюю нажмут меньше 50%, то погибнут все, кто её нажал.</p>
-
       <p><strong>Ключевое условие:</strong> координироваться с другими нельзя, нельзя узнать чужой выбор и изменить решение после него.</p>
-
       <div class="modal-divider"></div>
-
       <div class="paradox-box">
         <p>Это не констатация «ничья сторона не права», а отражение парадокса дилеммы: нет универсального «правильного» ответа. Выбор зависит от ценностной ориентации.</p>
         <p>Кто-то считает красной рациональной: ты берёшь ответственность за себя, не требуешь чужой жертвы.</p>
@@ -613,23 +750,46 @@
     </div>
   </div>
 
+  <!-- МОДАЛКА 2: Тест (10 вопросов) -->
+  <div id="quiz-modal" class="modal-overlay" onclick="if(event.target===this) closeModal('quiz-modal')">
+    <div class="modal-card" id="quiz-container">
+      <button class="modal-close" onclick="closeModal('quiz-modal')">✕</button>
+      <div id="quiz-body"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА 3: Кубик дилемм -->
+  <div id="dice-modal" class="modal-overlay" onclick="if(event.target===this) closeModal('dice-modal')">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('dice-modal')">✕</button>
+      <h2>🎲 Кубик моральных дилемм</h2>
+      <p>Брось кубик, чтобы узнать, с какой философской или игровой дилеммой тебе предстоит столкнуться сегодня.</p>
+
+      <div class="dice-zone">
+        <button id="dice-btn" class="dice-btn" onclick="rollDice()" aria-label="Бросить кубик">🎲</button>
+      </div>
+
+      <div id="dice-result" class="dice-result-box"></div>
+    </div>
+  </div>
+
   <script>
+    /* ================= ЛОГИКА ГОЛОСОВАНИЯ ================= */
     const VOTE_KEY = 'dilemma_voted_color';
     const btnRed = document.getElementById('btn-red');
     const btnBlue = document.getElementById('btn-blue');
     const votedNote = document.getElementById('voted-note');
     const preVoteHint = document.getElementById('pre-vote-hint');
     const postVoteSection = document.getElementById('post-vote-section');
-    const infoModal = document.getElementById('info-modal');
 
-    function openModal() {
-      infoModal.classList.add('open');
-    }
-    function closeModal() {
-      infoModal.classList.remove('open');
-    }
+    function openModal() { document.getElementById('info-modal').classList.add('open'); }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+      }
     });
 
     function lockButtons(color) {
@@ -711,10 +871,252 @@
     }
 
     const savedVote = localStorage.getItem(VOTE_KEY);
-    if (savedVote) {
-      lockButtons(savedVote);
-    }
+    if (savedVote) lockButtons(savedVote);
     loadStats();
+
+    /* ================= ИДЕЯ 1: ТЕСТ ИЗ 10 ВОПРОСОВ ================= */
+    const quizQuestions = [
+      {
+        q: '1. Ты находишь запечатанное письмо от незнакомца с признанием в давнем проступке. Твоё первое желание?',
+        options: [
+          { text: 'Узнать детали и оценить, насколько это может быть опасно или важно для меня.', red: 2, mel: 0 },
+          { text: 'Понять, почему человек решился написать это и кому сейчас тяжелее всего.', red: 0, mel: 2 }
+        ]
+      },
+      {
+        q: '2. В поезде внезапно гаснет свет, и в вагоне начинается лёгкая паника. Что ты делаешь внутренне?',
+        options: [
+          { text: 'Сразу прикидываю план действий и сохраняю хладнокровие.', red: 2, mel: 0 },
+          { text: 'Ощущаю общую тревогу и сначала пытаюсь понять, что чувствуют окружающие.', red: 0, mel: 2 }
+        ]
+      },
+      {
+        q: '3. Что тебе ближе: гарантированная тихая жизнь без потрясений или шанс повлиять на многих ценой постоянной тревоги?',
+        options: [
+          { text: 'Гарантированная устойчивость важнее: лучше сберечь то, что есть.', red: 2, mel: 1 },
+          { text: 'Лучше рискнуть и попытаться изменить ситуацию к лучшему.', red: 0, mel: 0 }
+        ]
+      },
+      {
+        q: '4. В групповой задаче двое участников явно тянут всех вниз. Как ты поступишь?',
+        options: [
+          { text: 'Перераспределю обязанности и жёстко зафиксирую правила, чтобы результат не сорвался.', red: 2, mel: 0 },
+          { text: 'Попробую сначала поговорить и понять, почему у них не получается.', red: 0, mel: 2 }
+        ]
+      },
+      {
+        q: '5. Если бы твой поступок никогда не узнали другие люди, изменилось бы твоё решение?',
+        options: [
+          { text: 'Нет, я всё равно исхожу из реальной пользы и последствий для себя и близких.', red: 2, mel: 0 },
+          { text: 'Мне важно, чтобы я сам мог смотреть на себя без чувства вины.', red: 0, mel: 2 }
+        ]
+      },
+      {
+        q: '6. Кто-то в очереди громко спорит и задерживает всех. Твоя реакция?',
+        options: [
+          { text: 'Скорее вмешаюсь, чтобы восстановить порядок и не терять время.', red: 2, mel: 0 },
+          { text: 'Останусь в стороне и понаблюдаю: возможно, у человека есть причины.', red: 0, mel: 2 }
+        ]
+      },
+      {
+        q: '7. Что для тебя тяжелее: несправедливость лично к тебе или мысль, что ты мог помочь кому-то и не помог?',
+        options: [
+          { text: 'Личная несправедливость и нарушение моих границ.', red: 2, mel: 0 },
+          { text: 'Чувство вины за то, что не вмешался вовремя.', red: 0, mel: 2 }
+        ]
+      },
+      {
+        q: '8. В долгой дороге какую книгу ты скорее откроешь?',
+        options: [
+          { text: 'Практическое руководство по стратегиям, решениям и устройству систем.', red: 2, mel: 0 },
+          { text: 'Философский роман о человеческих переживаниях и выборе.', red: 0, mel: 2 }
+        ]
+      },
+      {
+        q: '9. Игра с незнакомцами: надёжные 50% выгоды сразу или 90% с риском потерять всё?',
+        options: [
+          { text: 'Возьму гарантированные 50%, это разумно.', red: 2, mel: 0 },
+          { text: 'Зависит от того, сколько людей вокруг рискуют вместе со мной.', red: 0, mel: 1 }
+        ]
+      },
+      {
+        q: '10. Когда вокруг хаос, ты скорее спасаешь свой островок или пытаешься навести порядок вокруг?',
+        options: [
+          { text: 'Обеспечу безопасность свою и тех, за кого отвечаю.', red: 2, mel: 0 },
+          { text: 'Постараюсь собрать людей и удержать общее пространство от распада.', red: 0, mel: 2 }
+        ]
+      }
+    ];
+
+    let quizIndex = 0;
+    let quizScores = { red: 0, blue: 0, mel: 0, prag: 0 };
+
+    function openQuiz() {
+      quizIndex = 0;
+      quizScores = { red: 0, blue: 0, mel: 0, prag: 0 };
+      renderQuizQuestion();
+      document.getElementById('quiz-modal').classList.add('open');
+    }
+
+    function renderQuizQuestion() {
+      const container = document.getElementById('quiz-body');
+      if (quizIndex >= quizQuestions.length) {
+        renderQuizResult();
+        return;
+      }
+      const item = quizQuestions[quizIndex];
+      container.innerHTML = `
+        <div class="quiz-progress">Вопрос ${quizIndex + 1} из ${quizQuestions.length}</div>
+        <div class="quiz-question">${item.q}</div>
+        ${item.options.map((opt, i) => `
+          <button class="quiz-option" onclick="answerQuiz(${i})">${opt.text}</button>
+        `).join('')}
+      `;
+    }
+
+    function answerQuiz(optionIndex) {
+      const opt = quizQuestions[quizIndex].options[optionIndex];
+      quizScores.red += opt.red;
+      quizScores.blue += (opt.red === 0 ? 2 : 0);
+      quizScores.mel += opt.mel;
+      quizScores.prag += (opt.mel === 0 ? 2 : 0);
+      quizIndex++;
+      renderQuizQuestion();
+    }
+
+    function renderQuizResult() {
+      const totalRB = quizScores.red + quizScores.blue || 1;
+      const redPct = Math.round((quizScores.red / totalRB) * 100);
+      const bluePct = 100 - redPct;
+
+      const totalMP = quizScores.mel + quizScores.prag || 1;
+      const melPct = Math.round((quizScores.mel / totalMP) * 100);
+      const pragPct = 100 - melPct;
+
+      let archetype = 'Рациональный прагматик';
+      if (redPct >= 55 && melPct >= 55) archetype = 'Осторожный меланхолик-аналитик';
+      else if (redPct >= 55 && melPct < 55) archetype = 'Прагматичный стратег';
+      else if (redPct < 55 && melPct >= 55) archetype = 'Созерцательный эмпат';
+      else archetype = 'Идеалистичный защитник';
+
+      let whyText = '';
+      if (redPct >= 60) {
+        whyText = 'Скорее всего, в момент выбора красная кнопка кажется вам более понятной и предсказуемой опорой: она не требует доверять незнакомцам и позволяет самому отвечать за свою безопасность. Это не делает выбор «холодным» — скорее, это про ясные границы ответственности.';
+      } else if (bluePct >= 60) {
+        whyText = 'Возможно, вам ближе синяя кнопка, потому что трудно принять мир, где часть людей остаётся за бортом, если можно было попытаться спасти всех вместе. Такой выбор опирается на надежду и коллективную ответственность, даже когда нет гарантий.';
+      } else {
+        whyText = 'Ваш профиль находится в балансе: вы видите аргументы обеих сторон и, вероятно, выбирали бы кнопку в зависимости от контекста и того, насколько сильно доверяете окружающим в конкретный момент.';
+      }
+
+      document.getElementById('quiz-body').innerHTML = `
+        <h2>🎭 Результат теста</h2>
+        <div class="archetype-badge">Твой архетип: ${archetype}</div>
+
+        <div class="result-card">
+          <div class="result-bar-row">
+            <span>🔴 Прагматизм / Красный вектор: ${redPct}%</span>
+            <span>🔵 Эмпатия / Синий вектор: ${bluePct}%</span>
+          </div>
+          <div class="result-track">
+            <div style="display:flex; height:100%;">
+              <div class="result-fill-red" style="width:${redPct}%"></div>
+              <div class="result-fill-blue" style="width:${bluePct}%"></div>
+            </div>
+          </div>
+
+          <div class="result-bar-row">
+            <span>Меланхолик-созерцатель: ${melPct}%</span>
+            <span>Прагматик-деятель: ${pragPct}%</span>
+          </div>
+          <div class="result-track">
+            <div style="display:flex; height:100%;">
+              <div style="width:${melPct}%; background:#a78bfa;"></div>
+              <div style="width:${pragPct}%; background:#38bdf8;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="paradox-box">
+          <p><strong>Почему вам может быть близок такой выбор:</strong></p>
+          <p>${whyText}</p>
+          <p>Это не резкое деление на «правильно» или «неправильно»: в реальной ситуации многое зависит от опыта, доверия к людям и того, насколько человек ощущает контроль над происходящим.</p>
+        </div>
+
+        <p style="text-align:center; font-weight:800; margin-top:16px;">Спасибо, что прошли тест!</p>
+        <div style="text-align:center; margin-top:12px;">
+          <button class="open-details-btn" onclick="openQuiz()">Пройти заново</button>
+        </div>
+      `;
+    }
+
+    /* ================= ИДЕЯ 4: КУБИК 6 ДИЛЕММ ================= */
+    const sixDilemmas = [
+      {
+        title: 'Дилемма вагонетки (классическая)',
+        desc: 'Неуправляемая вагонетка мчится к пяти людям, привязанным к путям. Ты стоишь у рычага: если переведёшь стрелку, вагонетка поедет по запасному пути, где привязан один человек. Что ты выберешь?',
+        views: 'Одни считают, что нужно действовать, чтобы спасти большинство, даже если это приведёт к гибели одного. Другие полагают, что нельзя брать на себя роль судьи и активно направлять смерть, даже ради спасения пятерых.'
+      },
+      {
+        title: 'Дилемма заключённого (одноразовая)',
+        desc: 'Вы с напарником совершили проступок. Вас допрашивают по отдельности. Если оба промолчите — получите небольшой срок. Если один сдаст другого, а второй промолчит — сдавший выйдет, а второй получит максимум. Если сдадут оба — оба получат средний срок.',
+        views: 'С точки зрения личной выгоды кажется разумным подстраховаться первым. С точки зрения взаимного доверия — молчание даёт шанс на минимальный ущерб для обоих.'
+      },
+      {
+        title: 'Парадокс Ньюкома / Предсказатель',
+        desc: 'Перед тобой два ящика: прозрачный (в нём 1000 монет) и закрытый (в нём либо 1 000 000, либо ничего). Точный предсказатель заранее знал твой выбор: если он думает, что ты возьмёшь только закрытый — положил миллион; если думает, что возьмёшь оба — закрытый пуст. Что ты возьмёшь?',
+        views: 'Рациональный выбор «в моменте» подсказывает взять оба ящика. Но если предсказатель действительно точен, доверие к его прогнозу подталкивает взять только закрытый.'
+      },
+      {
+        title: 'Дилемма Омеласа (Тихая цена)',
+        desc: 'Существует город, где все живут счастливо и благополучно. Но в подвале одного дома томится ребёнок, о страданиях которого никто не знает. Если ты согласишься, чтобы так было и дальше, город останется раем. Если освободишь — счастье города рухнет.',
+        views: 'Одни говорят, что нельзя строить благополучие многих на невидимом страдании одного. Другие рассматривают это как жертву меньшинства ради общего выживания.'
+      },
+      {
+        title: 'Корабль Тесея / Цифровая копия',
+        desc: 'Твоё сознание можно точно перенести в цифровой носитель, а старое тело исцелить или отпустить. Копия будет думать, чувствовать и помнить всё то же самое. Но является ли копия — тобой, или оригинал просто заканчивается?',
+        views: 'Для одних важна непрерывность физического тела и личного опыта. Для других — преемственность памяти и личности, независимо от носителя.'
+      },
+      {
+        title: 'Выбор соучастника (Кольцо Гюго)',
+        desc: 'Ты стал свидетелем преступления, за которое грозит несправедливое наказание невиновному. Если промолчишь — тебя не коснётся беда, но пострадает другой. Если вмешаешься — рискуешь собой и близкими.',
+        views: 'Одни считают самосохранение базовым правом человека. Другие уверены, что молчание делает человека причастным к несправедливости.'
+      }
+    ];
+
+    function openDiceModal() {
+      document.getElementById('dice-result').classList.remove('visible');
+      document.getElementById('dice-modal').classList.add('open');
+    }
+
+    let rolling = false;
+    function rollDice() {
+      if (rolling) return;
+      rolling = true;
+      const btn = document.getElementById('dice-btn');
+      const resultBox = document.getElementById('dice-result');
+      resultBox.classList.remove('visible');
+      btn.classList.remove('rolling');
+      void btn.offsetWidth;
+      btn.classList.add('rolling');
+
+      const number = Math.floor(Math.random() * 6) + 1;
+
+      setTimeout(() => {
+        btn.classList.remove('rolling');
+        btn.textContent = ['⚀','⚁','⚂','⚃','⚄','⚅'][number - 1];
+        const d = sixDilemmas[number - 1];
+        resultBox.innerHTML = `
+          <div class="dice-num-badge">Выпало число: ${number}</div>
+          <div class="dice-title">${d.title}</div>
+          <p>${d.desc}</p>
+          <div class="dice-perspectives">
+            <strong>Взгляды на выбор:</strong> ${d.views}
+          </div>
+        `;
+        resultBox.classList.add('visible');
+        rolling = false;
+      }, 650);
+    }
   </script>
 </body>
 </html>
